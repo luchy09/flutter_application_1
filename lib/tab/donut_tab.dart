@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/utils/donut_tile.dart';
 
 class DonutTab extends StatelessWidget {
   DonutTab({super.key});
@@ -36,16 +37,22 @@ class DonutTab extends StatelessWidget {
       // se encarga de acomodar los elemnetos dentro del grid
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         //cantidad de columnas
-        crossAxisCount: 2), 
+        crossAxisCount: 2,
+        childAspectRatio : 1/1.6,
+        
+        ),
+        
       // cantidad de elementos
       itemCount: donutOnSale.length,
       //lo que se va a contruir
-      itemBuilder: DonutTile(
+      itemBuilder:(context,index){
+      return DonutTile(
         donutFlavor: donutOnSale[index][0],
         donutPrice: donutOnSale[index][1],
         donutColor: donutOnSale[index][2],
         donutImagePath: donutOnSale[index][3],
         donutProvider: donutOnSale[index][4],  
-      ))
+      );
+  },);
   }
 }
