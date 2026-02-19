@@ -76,8 +76,45 @@ class _MyHomePage extends State<HomePage> {
                 SmoothieTab(), 
                 PancakeTab(), 
                 PizzaTab()])
+            ),
+            // 4. Carrito
+            Container(
+              color: Colors.white,
+              padding: EdgeInsets.all(16),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Padding(padding: EdgeInsets.only(left: 16),
+                  child: Column(
+                    //alinea a la izquiera(horizontalmente)
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('2 Items | \$45',
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 18,
+
+                      ),),
+                      Text(
+                        'Delivery Charges Included',
+                        style: TextStyle(fontSize: 12),
+                      )
+                    ],
+                  ),
+                  
+                  ),
+                  ElevatedButton(onPressed: (){},
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.pink[400],
+                  ),
+                  child: Text('View Cart',
+                  style: TextStyle(fontWeight: FontWeight.bold,
+                  color: Colors.white),),
+                  )
+                ],
+              ),
             )
-            // 3. Contenido
+
             
           ],
         ),

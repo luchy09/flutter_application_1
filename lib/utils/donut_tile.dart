@@ -23,7 +23,7 @@ class DonutTile extends StatelessWidget {
         decoration: BoxDecoration(
           color: donutColor[100],
           //bordes redondeados 
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(24),
         ),
         child: Column(
           children: [
