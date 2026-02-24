@@ -14,7 +14,7 @@ class PizzaTab extends StatelessWidget {
       'Pizza Hot',
     ],
     [
-      'Pizza de championes',
+      'Champizza',
       '129',
       Colors.red,
       "lib/images/pizza_mushroom.png",
@@ -43,7 +43,7 @@ class PizzaTab extends StatelessWidget {
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         //cantidad de columnas
         crossAxisCount: 2,
-        childAspectRatio : 1/1.5, //el aspecto del largo y ancho
+        childAspectRatio : 1/1.6, //el aspecto del largo y ancho
         
         ),
         

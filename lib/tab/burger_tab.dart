@@ -20,13 +20,13 @@ class BurgerTab extends StatelessWidget {
       'Mcdonalds',
     ],
     [
-      'Hamburguesa de sirloin',
+      'Hamsirloin',
       '95',
       Colors.blue,
       "lib/images/Burger_sirloin.png",
       "Carls jr",
     ],
-    ['Hamburguesa spciy', '70', Colors.purple, "lib/images/Burger_spicy.png", 'Wendys'],
+    ['Hamspciy', '70', Colors.purple, "lib/images/Burger_spicy.png", 'Wendys'],
   ];
 
   @override
@@ -36,7 +36,7 @@ class BurgerTab extends StatelessWidget {
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         //cantidad de columnas
         crossAxisCount: 2,
-        childAspectRatio : 1/1.5, //el aspecto del largo y ancho
+        childAspectRatio : 1/1.6, //el aspecto del largo y ancho
         
         ),
         

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-
+import 'package:provider/provider.dart'; // Importar Provider
+import '../models/cart_model.dart';
 class PizzaTile extends StatelessWidget {
   final String pizzaFlavor;
   final String pizzaPrice;
@@ -81,13 +82,31 @@ class PizzaTile extends StatelessWidget {
                     Icons.favorite_border,
                     color: Colors.pink[400],
                   ),
-                  Text(
-                    "Add", 
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 16,
-                      decoration: TextDecoration.underline,)) //subrayado
-                ],
+                  GestureDetector(
+                    onTap: () {
+                      // Agregar al carrito
+                      Provider.of<CartModel>(context, listen: false).addItem(
+                        CartItem(
+                          id: pizzaFlavor, // Usamos el nombre como ID por simplicidad
+                          name: pizzaFlavor,
+                          price: double.parse(pizzaPrice), // Convertimos tu string a número
+                          imagePath: pizzaImagePath,
+                          color: pizzaColor,
+                        )
+                      );
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(content: Text('$pizzaFlavor agregado al carrito'), duration: Duration(seconds: 1)),
+                      );
+                    },
+                    child: Text(
+                      "Add", 
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16,
+                        decoration: TextDecoration.underline,
+                      ),
+                  ) //subrayado
+              )],
               ),
             )
           ],

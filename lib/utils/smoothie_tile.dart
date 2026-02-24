@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-
+import 'package:provider/provider.dart'; // Importar Provider
+import '../models/cart_model.dart';
 class SmoothieTile extends StatelessWidget {
   final String smoothieFlavor;
   final String smoothiePrice;
@@ -32,8 +33,8 @@ class SmoothieTile extends StatelessWidget {
               children: [
                 Container(
                   padding: const EdgeInsets.symmetric(
-                    vertical: 8,
-                    horizontal: 18,
+                    vertical: 4,
+                    horizontal: 24,
                   ),
                   decoration: BoxDecoration(
                     color: smoothieColor[200],
@@ -69,15 +70,32 @@ class SmoothieTile extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Icon(Icons.favorite_border, color: Colors.pink[400]),
-                  Text(
-                    "Add",
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 16,
-                      decoration: TextDecoration.underline,
-                    ),
-                  ), //subrayado
-                ],
+                  GestureDetector(
+                    onTap: () {
+                      // Agregar al carrito
+                      Provider.of<CartModel>(context, listen: false).addItem(
+                        CartItem(
+                          id: smoothieFlavor, 
+                          name: smoothieFlavor,
+                          price: double.parse(smoothiePrice), 
+                          imagePath: smoothieImagePath,
+                          color: smoothieColor,
+                        )
+                      );
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(content: Text('$smoothieFlavor agregado al carrito'), duration: Duration(seconds: 1)),
+                      );
+                    },
+                    child: Text(
+                      "Add", 
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16,
+                        decoration: TextDecoration.underline,
+                      ),
+                  )
+                     //subrayado
+              )],
               ),
             ),
           ],

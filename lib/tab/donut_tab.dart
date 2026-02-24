@@ -38,7 +38,7 @@ class DonutTab extends StatelessWidget {
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         //cantidad de columnas
         crossAxisCount: 2,
-        childAspectRatio : 1/1.5, //el aspecto del largo y ancho
+        childAspectRatio : 1/1.6, //el aspecto del largo y ancho
         
         ),
         

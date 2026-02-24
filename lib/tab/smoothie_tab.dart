@@ -7,7 +7,7 @@ class SmoothieTab extends StatelessWidget {
     // donutFlavor, donutPrice, donutColor, donutImagePath, donutProvider
     ['Smoothie de fresa', '100', Colors.brown, "lib/images/fresa.png", 'Starbucks'],
     [
-      'Smoothie de zanahoria',
+      'Smoothie de carrot',
       '99',
       Colors.red,
       "lib/images/carrot.png",
@@ -21,7 +21,7 @@ class SmoothieTab extends StatelessWidget {
       "Dunkin' Donuts",
     ],
     [
-      'Smoothie de platano',
+      'Platanada',
       '60',
       Colors.purple,
       "lib/images/banana.png",
@@ -36,7 +36,7 @@ class SmoothieTab extends StatelessWidget {
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         //cantidad de columnas
         crossAxisCount: 2,
-        childAspectRatio : 1/1.5, //el aspecto del largo y ancho
+        childAspectRatio : 1/1.55, //el aspecto del largo y ancho
         
         ),
         

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart'; // Importar Provider
+import '../models/cart_model.dart';
 
 class DonutTile extends StatelessWidget {
 
@@ -82,13 +84,31 @@ class DonutTile extends StatelessWidget {
                     Icons.favorite_border,
                     color: Colors.pink[400],
                   ),
-                  Text(
-                    "Add", 
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 16,
-                      decoration: TextDecoration.underline,)) //subrayado
-                ],
+                  GestureDetector(
+                    onTap: () {
+                      // Agregar al carrito
+                      Provider.of<CartModel>(context, listen: false).addItem(
+                        CartItem(
+                          id: donutFlavor, 
+                          name: donutFlavor,
+                          price: double.parse(donutPrice), 
+                          imagePath: donutImagePath,
+                          color: donutColor,
+                        )
+                      );
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(content: Text('$donutFlavor agregado al carrito'), duration: Duration(seconds: 1)),
+                      );
+                    },
+                    child: Text(
+                      "Add", 
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16,
+                        decoration: TextDecoration.underline,
+                      ),
+                  )//subrayado
+              )],
               ),
             )
           ],

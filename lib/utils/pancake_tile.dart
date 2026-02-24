@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-
+import 'package:provider/provider.dart'; // Importar Provider
+import '../models/cart_model.dart';
 class PancakeTile extends StatelessWidget {
   final String pancakeFlavor;
   final String pancakePrice;
@@ -69,15 +70,32 @@ class PancakeTile extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Icon(Icons.favorite_border, color: Colors.pink[400]),
-                  Text(
-                    "Add",
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 16,
-                      decoration: TextDecoration.underline,
-                    ),
-                  ), //subrayado
-                ],
+                  GestureDetector(
+                    onTap: () {
+                      // Agregar al carrito
+                      Provider.of<CartModel>(context, listen: false).addItem(
+                        CartItem(
+                          id: pancakeFlavor, 
+                          name: pancakeFlavor,
+                          price: double.parse(pancakePrice), 
+                          imagePath: pancakeImagePath,
+                          color: pancakeColor,
+                        )
+                      );
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(content: Text('$pancakeFlavor agregado al carrito'), duration: Duration(seconds: 1)),
+                      );
+                    },
+                    child: Text(
+                      "Add", 
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16,
+                        decoration: TextDecoration.underline,
+                      ),
+                  ),
+                     //subrayado
+              )],
               ),
             ),
           ],
